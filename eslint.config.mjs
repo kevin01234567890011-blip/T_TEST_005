@@ -1,9 +1,27 @@
-import { defineConfig, globalIgnores } from 'eslint/config'
-import nextVitals from 'eslint-config-next/core-web-vitals'
-import nextTypescript from 'eslint-config-next/typescript'
+import js from '@eslint/js'
+import react from 'eslint-plugin-react'
+import reactHooks from 'eslint-plugin-react-hooks'
+import tseslint from 'typescript-eslint'
 
-export default defineConfig([
-  ...nextVitals,
-  ...nextTypescript,
-  globalIgnores(['.next/**', 'node_modules/**', 'out/**', 'next-env.d.ts']),
-])
+export default tseslint.config(
+  {
+    ignores: ['.next/**', 'node_modules/**', 'out/**', 'next-env.d.ts'],
+  },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    plugins: {
+      react,
+      'react-hooks': reactHooks,
+    },
+    settings: {
+      react: { version: 'detect' },
+    },
+    rules: {
+      ...react.configs.recommended.rules,
+      ...reactHooks.configs['recommended-latest'].rules,
+      'react/react-in-jsx-scope': 'off',
+    },
+  },
+)
